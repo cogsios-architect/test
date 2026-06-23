@@ -1,0 +1,22 @@
+name: Simple HTML CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-html:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check index.html exists
+        run: |
+          echo "Checking HTML file..."
+          ls -la
+          test -f index.html
+          echo "index.html found successfully"
